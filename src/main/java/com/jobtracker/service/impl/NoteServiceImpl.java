@@ -30,6 +30,7 @@ public class NoteServiceImpl implements NoteService
     private ModelMapper mapper;
     @Autowired
     private final NotesEventPublisher publisher;
+    private final AuthenticationService authenticationService;
 
     @Override
     public Note addNote(Long jobId, String content, String type) {
@@ -52,7 +53,8 @@ public class NoteServiceImpl implements NoteService
     }
 
     public List<NotesDto> getNotes(Long jobId) {
-        var notesList= noteRepository.findByJobId(jobId);
+        var currentUser=authenticationService.getCurrentUser();
+        var notesList= noteRepository.findByJob_Id(currentUser.getId());
         return notesList.stream().map(note->mapper.map(note, NotesDto.class)).toList();
     }
 
