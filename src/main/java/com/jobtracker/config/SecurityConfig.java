@@ -37,14 +37,14 @@ public class SecurityConfig {
                                 SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/auth/register",
-                                "/auth/login"
+                                "/api/auth/register",
+                                "/api/auth/login"
                         ).permitAll()
                         .requestMatchers("/admin/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/jobs/**")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/jobs/**")
                         .hasRole("ADMIN")
-                        .requestMatchers("/jobs/**")
+                        .requestMatchers("/api/v1/jobs/**")
                         .authenticated()
                         .anyRequest().authenticated()
                 )
